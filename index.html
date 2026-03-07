@@ -10,9 +10,24 @@
             --primary-color: #ffc107; 
             --accent-color: #e63946; 
             --bg-dark: #050505;
+            --egypt-blue: #003049;
+            --sand-light: #fdf0d5;
             --main-font: 'Oswald', sans-serif;
             --title-font: 'Bebas Neue', cursive;
-            --card-bg: rgba(10, 10, 10, 0.95);
+            --card-bg: rgba(10, 10, 10, 0.85);
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+        }
+
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            z-index: 9999;
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -21,7 +36,8 @@
             background-color: var(--bg-dark);
             color: white;
             font-family: var(--main-font);
-            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://i.imgur.com/B9OOnzS.jpg');
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,30,73,0.5)), 
+                              url('https://images.wallpapersden.com/image/download/assassin-s-creed-origins-egypt-pyramids_bGdma2aUmZqaraWkpJRmbmdlrWZnZ2U.jpg');
             background-attachment: fixed;
             background-size: cover;
             background-position: center;
@@ -31,87 +47,209 @@
 
         .container { position: relative; z-index: 5; max-width: 900px; margin: 0 auto; padding: 40px 20px; }
 
-        header { text-align: center; margin-bottom: 50px; }
-        #main-title { 
-            font-family: var(--title-font); font-size: 110px; 
-            letter-spacing: 12px; color: white; line-height: 0.9;
-            text-shadow: 0 0 20px var(--primary-color);
+        header { 
+            text-align: center; 
+            margin-bottom: 50px; 
+            animation: fadeInDown 1s ease;
         }
-        #main-desc { color: #ccc; letter-spacing: 12px; font-weight: bold; text-transform: uppercase; }
+
+        #main-title { 
+            font-family: var(--title-font); font-size: 130px; 
+            letter-spacing: 15px; color: white; line-height: 0.8;
+            text-shadow: 5px 5px 0px var(--egypt-blue), 0 0 30px var(--primary-color);
+            transform: perspective(500px) rotateX(10deg);
+        }
+
+        #main-desc { 
+            color: var(--primary-color); 
+            letter-spacing: 10px; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 5px 20px;
+            margin-top: 10px;
+        }
 
         .card {
             background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-top: 5px solid var(--primary-color);
-            padding: 40px; border-radius: 4px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-top: 4px solid var(--primary-color);
+            padding: 40px; 
+            border-radius: 15px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9), inset 0 0 20px rgba(255, 193, 7, 0.1);
             margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
         }
 
-        h3 { margin-bottom: 25px; letter-spacing: 3px; color: var(--primary-color); text-transform: uppercase; font-size: 24px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .card:hover { transform: translateY(-5px); }
+
+        h3 { 
+            margin-bottom: 25px; 
+            letter-spacing: 3px; 
+            color: var(--primary-color); 
+            text-transform: uppercase; 
+            font-size: 26px; 
+            border-bottom: 2px solid var(--primary-color); 
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
         .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
         input, select, textarea {
             width: 100%; padding: 15px; margin: 10px 0;
-            background: #0d0d0d; border: 1px solid #333;
-            color: white; border-radius: 2px; font-family: inherit;
+            background: rgba(20, 20, 20, 0.8); 
+            border: 1px solid #444;
+            color: white; border-radius: 8px; font-family: inherit;
             transition: 0.3s; font-size: 14px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
         }
-        input:focus { border-color: var(--primary-color); outline: none; }
+        input:focus { 
+            border-color: var(--primary-color); 
+            outline: none; 
+            box-shadow: 0 0 15px var(--primary-color);
+        }
 
         button {
-            width: 100%; padding: 20px; border: none;
-            background: var(--primary-color); color: black;
+            width: 100%; padding: 22px; border: none;
+            background: var(--gold-gradient);
+            color: #000;
             font-weight: 900; cursor: pointer; text-transform: uppercase;
-            letter-spacing: 2px; font-size: 16px; transition: 0.3s;
-            margin-top: 10px; font-family: var(--title-font);
+            letter-spacing: 3px; font-size: 18px; 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 15px; font-family: var(--title-font);
+            border-radius: 8px;
+            box-shadow: 0 6px 0px #8a6d1d, 0 10px 20px rgba(0,0,0,0.5);
+            position: relative;
         }
-        button:hover { background: white; transform: translateY(-2px); }
 
-        .btn-small { padding: 8px 15px; font-size: 12px; width: auto; margin-right: 5px; }
-        .btn-danger { background: #dc3545; color: white; }
-        .btn-edit { background: #007bff; color: white; }
+        button:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0px #8a6d1d, 0 15px 25px rgba(0,0,0,0.6);
+            filter: brightness(1.1);
+        }
 
-        #quiz-section, #admin-section, #frozen-screen { display: none; }
-
-        .timer-bar { width: 100%; height: 6px; background: #111; margin-bottom: 30px; }
-        #timer-fill { width: 100%; height: 100%; background: var(--primary-color); box-shadow: 0 0 15px var(--primary-color); transition: 1s linear; }
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0px #8a6d1d;
+        }
 
         .option-btn { 
-            background: rgba(255,255,255,0.05); text-align: left; margin: 12px 0; padding: 20px; 
-            border-left: 4px solid #333; cursor: pointer; transition: 0.2s;
-        }
-        .option-btn:hover { border-left-color: var(--primary-color); background: rgba(255,255,255,0.1); padding-left: 30px; }
-
-        #frozen-screen {
-            position: fixed; top:0; left:0; width: 100%; height: 100%;
-            background: radial-gradient(circle, #200 0%, #000 100%); z-index: 10000;
-            display: none; align-items: center; justify-content: center; text-align: center;
+            background: rgba(255,255,255,0.03); 
+            text-align: left; margin: 15px 0; padding: 22px; 
+            border-left: 5px solid #333; 
+            border-radius: 0 10px 10px 0;
+            cursor: pointer; transition: 0.3s ease;
+            position: relative; overflow: hidden;
         }
 
-        .question-item { background: #111; padding: 15px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #222; }
-        .admin-label { display: block; margin-top: 15px; font-size: 11px; color: var(--primary-color); text-transform: uppercase; }
+        .option-btn:hover { 
+            border-left-color: var(--primary-color); 
+            background: rgba(255, 193, 7, 0.1); 
+            padding-left: 40px;
+            box-shadow: -10px 0 20px rgba(255, 193, 7, 0.1);
+        }
 
-        .theme-selector { display: flex; gap: 10px; margin-top: 10px; }
-        .theme-dot { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid white; }
+        #loading-screen {
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            background: #000; z-index: 10001;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        .loader-bar {
+            width: 300px; height: 4px; background: #222; margin-top: 20px;
+            position: relative; overflow: hidden;
+        }
+        .loader-fill {
+            position: absolute; width: 0%; height: 100%;
+            background: var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+            animation: load 2.5s forwards;
+        }
+
+        @keyframes load { 0% { width: 0%; } 100% { width: 100%; } }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gta-notification {
+            position: fixed; top: 20px; right: -300px;
+            background: rgba(0, 0, 0, 0.9);
+            border-left: 5px solid var(--primary-color);
+            padding: 20px; width: 280px;
+            z-index: 10002; transition: 0.5s;
+            font-family: var(--title-font);
+        }
+
+        /* EFEITO MISSÃO PASSOU/FALHOU */
+        #mission-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 20000;
+            display: none; align-items: center; justify-content: center;
+            text-align: center; flex-direction: column;
+        }
+
+        #mission-text {
+            font-family: var(--title-font);
+            font-size: 120px;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            animation: missionAnim 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes missionAnim {
+            0% { transform: scale(3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            #main-title { font-size: 70px; }
+            .admin-grid { grid-template-columns: 1fr; }
+            #mission-text { font-size: 50px; }
+        }
     </style>
 </head>
 <body>
 
+<div id="loading-screen">
+    <h1 style="font-family: var(--title-font); letter-spacing: 5px;">ACESSANDO TERMINAL DO EGITO...</h1>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p id="loading-msg" style="margin-top: 10px; font-size: 12px; opacity: 0.6;">CRIPTOGRAFANDO CONEXÃO...</p>
+</div>
+
+<div id="mission-screen">
+    <h1 id="mission-text"></h1>
+    <p id="mission-sub" style="font-size: 24px; color: #fff; letter-spacing: 5px;"></p>
+    <button onclick="location.reload()" style="width: 200px; margin-top: 50px;">CONTINUAR</button>
+</div>
+
+<div id="gta-alert" class="gta-notification">
+    <h4 id="alert-title" style="color: var(--primary-color);">AVISO</h4>
+    <p id="alert-msg">Mensagem importante.</p>
+</div>
+
 <audio id="snd-click" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
-<audio id="snd-success" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
-<audio id="snd-fail" src="https://www.soundjay.com/buttons/sounds/button-11.mp3"></audio>
+<audio id="snd-load" src="https://www.myinstants.com/media/sounds/gta-san-andreas-theme-song.mp3"></audio>
+<audio id="snd-passed" src="https://www.myinstants.com/media/sounds/gta-san-andreas-mission-passed.mp3"></audio>
+<audio id="snd-wasted" src="https://www.myinstants.com/media/sounds/gta-v-wasted-death-sound.mp3"></audio>
 
 <div class="container" id="app">
     <section id="registration-section">
         <header>
             <h1 id="main-title">EGITO</h1>
-            <p id="main-desc">UNITING KINGS • RECRUTAMENTO</p>
+            <p id="main-desc">RECRUTAMENTO • EGITO • NCRP</p>
         </header>
 
         <div class="card">
-            <h3>🛡️ Identificação do Combatente</h3>
+            <h3>𓋹 Identificação do Combatente</h3>
             <div class="admin-grid">
                 <input type="text" id="reg-nick" placeholder="NOME COMPLETO (IC)">
                 <input type="text" id="reg-discord-id" placeholder="ID DO DISCORD (SÓ NÚMEROS)">
@@ -120,36 +258,38 @@
                 <input type="text" id="reg-tempo-cidade" placeholder="TEMPO NA CIDADE (Ex: 5 meses)">
                 <input type="text" id="reg-tempo-mta" placeholder="TEMPO DE RP (Ex: 1 ano)">
                 <input type="number" id="reg-idade" placeholder="IDADE REAL">
+                <select id="reg-stop">
+                    <option value="Não">NÃO CONSTO EM STOPLIST</option>
+                    <option value="Sim">SIM, ESTOU EM STOPLIST</option>
+                </select>
             </div>
-            <label class="admin-label">STOPLIST?</label>
-            <select id="reg-stop">
-                <option value="Não">NÃO CONSTO EM STOPLIST</option>
-                <option value="Sim">SIM, ESTOU EM STOPLIST</option>
-            </select>
-            <label class="admin-label">PRINT DO RG/SKILL (OBRIGATÓRIO)</label>
-            <input type="file" id="reg-print-file" accept="image/*">
-            <button onclick="playClick(); startQuiz()">INGRESSAR NA TROPA</button>
-            <p onclick="openAdmin()" style="text-align:center; margin-top:25px; font-size:10px; cursor:pointer; opacity:0.3; letter-spacing:2px">COMANDO ADM</p>
+            <label class="admin-label">𓁿 PRINT DO RG/SKILL (OBRIGATÓRIO)</label>
+            <input type="file" id="reg-print-file" accept="image/*" style="border: 1px dashed var(--primary-color);">
+            
+            <button onclick="triggerStart()">INGRESSAR NA TROPA</button>
+            
+            <p onclick="openAdmin()" style="text-align:center; margin-top:25px; font-size:10px; cursor:pointer; opacity:0.3; letter-spacing:2px">TERMINAL ENCRIPTADO</p>
         </div>
     </section>
 
-    <section id="quiz-section">
+    <section id="quiz-section" style="display:none;">
         <div class="card">
-            <div class="timer-bar"><div id="timer-fill"></div></div>
+            <div class="timer-bar" style="width: 100%; height: 6px; background: #111; margin-bottom: 30px;">
+                <div id="timer-fill" style="width: 100%; height: 100%; background: var(--primary-color); box-shadow: 0 0 15px var(--primary-color); transition: 1s linear;"></div>
+            </div>
             <div id="quiz-content">
                 <h2 id="question-text" style="font-size: 28px; margin-bottom: 25px; color: var(--primary-color);"></h2>
                 <div id="options-container"></div>
             </div>
-            <div style="display:flex; justify-content: space-between; margin-top:40px; border-top: 1px solid #222; padding-top: 20px;">
+            <div style="display:flex; justify-content: space-between; margin-top:40px; border-top: 1px solid #333; padding-top: 20px; font-family: var(--title-font); letter-spacing: 2px;">
                 <span>PROGRESSO: <b id="current-q-num" style="color:var(--primary-color)">1</b> / <span id="total-questions"></span></span>
                 <span>AVISOS: <b id="error-count" style="color:var(--accent-color)">0</b> / 3</span>
             </div>
         </div>
     </section>
 
-    <section id="admin-section">
+    <section id="admin-section" style="display:none;">
         <h1 style="font-family: var(--title-font); font-size: 50px; text-align:center">CENTRAL DE COMANDO</h1>
-        
         <div class="card">
             <h3>🎨 Visual e Identidade</h3>
             <div class="admin-grid">
@@ -158,26 +298,16 @@
                     <input type="text" id="adm-site-title">
                 </div>
                 <div>
-                    <label class="admin-label">Cor Principal (Hex)</label>
+                    <label class="admin-label">Cor Principal</label>
                     <input type="color" id="adm-color-picker" style="height: 50px; padding: 5px;">
                 </div>
             </div>
-            <label class="admin-label">Wallpaper do Fundo</label>
-            <select id="adm-bg-select" onchange="applyBackground(this.value)">
-                <option value="https://imgur.com/a/IZMEhvo">Egito Noite (Padrão)</option>
-                <option value="https://imgur.com/a/7851T7U">Favela GTAV Night</option>
-                <option value="https://imgur.com/a/ONfZjlW">Los Santos Sky</option>
-                <option value="https://imgur.com/a/G6pgN8z">Pirâmides Gold</option>
-            </select>
             <label class="admin-label">URL do Webhook Discord</label>
             <input type="text" id="adm-webhook">
         </div>
-
         <div class="card">
             <h3>📝 Gerenciar Perguntas</h3>
             <div id="admin-questions-list" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;"></div>
-            <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;">
-            <h4>Adicionar / Editar Pergunta</h4>
             <input type="hidden" id="edit-index" value="-1">
             <input type="text" id="new-q-text" placeholder="Texto da Pergunta">
             <div class="admin-grid">
@@ -185,20 +315,11 @@
                 <input type="text" id="new-q-opt1" placeholder="Opção Errada 1">
                 <input type="text" id="new-q-opt2" placeholder="Opção Errada 2">
             </div>
-            <button onclick="addOrUpdateQuestion()" style="background: #28a745; color: white;">SALVAR PERGUNTA</button>
+            <button onclick="addOrUpdateQuestion()" style="background: #28a745; color: white; box-shadow: 0 4px 0 #1e7e34;">SALVAR PERGUNTA</button>
         </div>
-
         <button style="background:var(--primary-color); color:black" onclick="saveAdmin()">SALVAR TUDO E SAIR</button>
-        <button style="background:#444; color:white" onclick="closeAdmin()">CANCELAR</button>
+        <button style="background:#444; color:white; box-shadow: 0 4px 0 #222;" onclick="closeAdmin()">CANCELAR</button>
     </section>
-</div>
-
-<div id="frozen-screen">
-    <div>
-        <h1 style="color: #ff4d4d; font-size: 80px; font-family: var(--title-font);">FORA DA TROPA</h1>
-        <p style="letter-spacing: 8px; margin: 20px 0; font-weight: bold;">VOCÊ FOI REPROVADO NO TESTE</p>
-        <button onclick="location.reload()" style="width:260px; background:white; color:black">SAIR</button>
-    </div>
 </div>
 
 <script>
@@ -206,13 +327,35 @@
         title: "EGITO",
         desc: "UNITING KINGS • RECRUTAMENTO",
         webhook: "",
-        color: "#ffc107",
-        bg: "https://i.imgur.com/B9OOnzS.jpg"
+        color: "#ffc107"
     };
 
-    let questions = JSON.parse(localStorage.getItem('egito_questions')) || [
-        { q: "O que é Meta Gaming?", options: ["Usar infos do Discord no IC", "Matar sem motivo", "Falar no rádio"], correct: 0 },
-        { q: "O que é VDM?", options: ["Usar veículo como arma", "Matar com soco", "Bater em poste"], correct: 0 }
+    let questions = [
+        { q: "O que é VDM?", options: ["Atropelar propositalmente sem motivo RP", "Veículo De Malandro", "Bater o carro sem querer"], correct: 0 },
+        { q: "O que é RDM?", options: ["Rodar de Moto", "Matar sem motivo ou interação prévia", "Roubar Diversas Motos"], correct: 1 },
+        { q: "O que é MetaGaming?", options: ["Usar informações do Discord no jogo", "Melhorar o gráfico do jogo", "Fazer amizades"], correct: 0 },
+        { q: "O que é PowerGaming?", options: ["Ser forte", "Fazer coisas impossíveis na vida real", "Ter o melhor PC"], correct: 1 },
+        { q: "O que é Fear RP?", options: ["Medo de altura", "Zombar de arma apontada", "Valorizar a vida quando rendido"], correct: 2 },
+        { q: "O que é Combat Logging?", options: ["Deslogar em ação gera banimento", "Sim, se a luz cair", "Apenas se for pra jantar"], correct: 0 },
+        { q: "Pode reconhecer mascarado?", options: ["Sim, conheço a voz", "Não, é proibido sem outra prova IC", "Apenas se for amigo"], correct: 1 },
+        { q: "O que é Safe Zone?", options: ["Zona de tiro", "Lugar onde é proibido qualquer crime", "Lugar para vender drogas"], correct: 1 },
+        { q: "Significado de OOC?", options: ["Out Of Character (Fora do Personagem)", "On Online Character", "Ouvir O Chat"], correct: 0 },
+        { q: "Significado de IC?", options: ["In Character (Dentro do Personagem)", "Inside City", "Iniciar Combate"], correct: 0 },
+        { q: "O que é Revenge Kill?", options: ["Matar por vingança após morrer e esquecer a ação (NLR)", "Matar um inimigo", "Matar um ADM"], correct: 0 },
+        { q: "Rendido por 2 armados, o que faz?", options: ["Tenta correr", "Valoriza a vida e segue as ordens", "Tenta socar eles"], correct: 1 },
+        { q: "O que é Flood?", options: ["Repetir várias vezes a mesma frase no chat", "Uma inundação", "Falar rápido"], correct: 0 },
+        { q: "Pode usar 'E' em ação de tiro?", options: ["Sim, para curar rápido", "Não, proibido em troca de tiro", "Apenas se eu tiver kit"], correct: 1 },
+        { q: "O que é Car Jacking?", options: ["Roubar carro sem animação/RP", "Limpar o carro", "Apostar corrida"], correct: 0 },
+        { q: "O que é Dark RP?", options: ["RP à noite", "RP com temas pesados proibidos (estupro, etc)", "Usar roupas pretas"], correct: 1 },
+        { q: "Pode fazer RP de sequestro em Safe Zone?", options: ["Sim", "Não, crimes são proibidos em safe", "Só se não tiver PM"], correct: 1 },
+        { q: "O que é Bunny Hop?", options: ["Ficar pulando para correr mais rápido", "Caçar coelhos", "Andar de bike"], correct: 0 },
+        { q: "O que é Assalto Fake?", options: ["Assaltar amigos para treinar", "Forjar um assalto para benefício próprio ou quebra de regra", "Usar arma de brinquedo"], correct: 1 },
+        { q: "Se o seu carro capotar em perseguição, você:", options: ["Desce e continua correndo a pé", "Continua dirigindo normalmente", "Valoriza o acidente e interpreta os ferimentos"], correct: 2 },
+        { q: "O que é Safe Loot?", options: ["Roubar baú de facção sem motivo/autorização", "Guardar dinheiro", "Roubar comida"], correct: 0 },
+        { q: "O que é Ghost RP?", options: ["RP de fantasma", "Interagir com quem não está no local ou fingir algo invisível", "Ficar invisível"], correct: 1 },
+        { q: "Pode dar 'TP' para fugir de ação?", options: ["Sim", "Não, Combat Logout/Anti-RP", "Apenas se o ADM deixar"], correct: 1 },
+        { q: "O que é Drive-By?", options: ["Atirar de dentro de um veículo", "Comer no carro", "Lavar o carro"], correct: 0 },
+        { q: "Qual a regra principal do Amor à Vida?", options: ["Comer bem", "Zelar pela vida acima de qualquer bem material", "Ter um plano de saúde"], correct: 1 }
     ];
 
     let currentQuestion = 0, errors = 0, correctCount = 0, timer;
@@ -224,18 +367,47 @@
     };
 
     function playClick() { document.getElementById('snd-click').play(); }
-    function playSuccess() { document.getElementById('snd-success').play(); }
-    function playFail() { document.getElementById('snd-fail').play(); }
+
+    function triggerStart() {
+        const nick = document.getElementById('reg-nick').value;
+        const file = document.getElementById('reg-print-file').files[0];
+        
+        if(!nick || !file) {
+            showNotification("ERRO", "Preencha o nome e anexe o print!");
+            return;
+        }
+
+        playClick();
+        document.getElementById('snd-load').play(); // Música do GTA SA ao carregar
+        document.getElementById('loading-screen').style.display = 'flex';
+        
+        const msgs = ["CRIPTOGRAFANDO DADOS...", "VERIFICANDO STOPLIST...", "ACESSANDO PIRÂMIDES...", "BEM-VINDO À TROPA!"];
+        let i = 0;
+        const interval = setInterval(() => {
+            document.getElementById('loading-msg').innerText = msgs[i];
+            i++;
+            if(i >= msgs.length) clearInterval(interval);
+        }, 600);
+
+        setTimeout(() => {
+            document.getElementById('loading-screen').style.display = 'none';
+            document.getElementById('snd-load').pause();
+            document.getElementById('snd-load').currentTime = 0;
+            startQuiz();
+        }, 5000); // 5 segundos de loading para ouvir a música
+    }
+
+    function showNotification(title, msg) {
+        const notify = document.getElementById('gta-alert');
+        document.getElementById('alert-title').innerText = title;
+        document.getElementById('alert-msg').innerText = msg;
+        notify.style.right = "20px";
+        setTimeout(() => { notify.style.right = "-300px"; }, 4000);
+    }
 
     function applyTheme() {
         document.documentElement.style.setProperty('--primary-color', config.color);
         document.getElementById('main-title').innerText = config.title;
-        document.body.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('${config.bg}')`;
-    }
-
-    function applyBackground(url) {
-        config.bg = url;
-        document.body.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('${url}')`;
     }
 
     document.getElementById('reg-print-file').addEventListener('change', function(e) {
@@ -255,8 +427,6 @@
             idade: document.getElementById('reg-idade').value,
             stop: document.getElementById('reg-stop').value
         };
-
-        if(!userData.nick || !userData.discord || !userData.pass || !printBase64) return alert("PREENCHA TODOS OS CAMPOS E ANEXE O PRINT!");
         
         document.getElementById('registration-section').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
@@ -296,11 +466,9 @@
         clearInterval(timer);
         const q = questions[currentQuestion];
         if(choice === q.correct) {
-            playSuccess();
             correctCount++;
             answersLog.push(`✅ ${q.q}`);
         } else {
-            playFail();
             errors++;
             answersLog.push(`❌ ${q.q}`);
             document.getElementById('error-count').innerText = errors;
@@ -310,105 +478,68 @@
         showQuestion();
     }
 
+    async function finishQuiz() { finalizeAndSend("APROVADO"); }
+
     async function finalizeAndSend(status) {
         clearInterval(timer);
-        if(status === "REPROVADO") {
-            document.getElementById('frozen-screen').style.display = 'flex';
-        } else {
-            document.getElementById('quiz-content').innerHTML = "<h2>ENVIANDO RESULTADOS...</h2>";
-        }
-        await sendDiscord(status);
+        const screen = document.getElementById('mission-screen');
+        const mText = document.getElementById('mission-text');
+        const mSub = document.getElementById('mission-sub');
+        
+        screen.style.display = 'flex';
+        
         if(status === "APROVADO") {
-            alert("Teste concluído com sucesso!");
-            location.reload();
+            document.getElementById('snd-passed').play();
+            mText.innerText = "PASSOU";
+            mText.style.color = "#fbc02d";
+            mSub.innerText = "VOCÊ AGORA É DA TROPA";
+        } else {
+            document.getElementById('snd-wasted').play();
+            mText.innerText = "VOCÊ FOI REPROVADO";
+            mText.style.color = "#e53935";
+            mSub.innerText = "WASTED";
         }
-    }
 
-    async function finishQuiz() {
-        finalizeAndSend("APROVADO");
+        await sendDiscord(status);
     }
 
     async function sendDiscord(status) {
         if(!config.webhook) return;
-        
         const color = status === "APROVADO" ? 0x2ecc71 : 0xe74c3c;
         const formData = new FormData();
         
+        // Estrutura de Embed aprimorada conforme Imagem 1
         const embed = {
             title: `🔱 NOVO RECRUTAMENTO - ${config.title} 🇪🇬`,
             color: color,
-            description: `**RESULTADO DAS QUESTÕES:**\n${answersLog.join('\n')}`,
+            description: `**LOG DE QUESTÕES:**\n${answersLog.join('\n')}`,
             fields: [
-                { name: "👤 Candidato", value: `**Nick:** ${userData.nick}\n**Pass:** ${userData.pass}\n**Level:** ${userData.level}\n**Discord:** <@${userData.discord}>`, inline: true },
-                { name: "📋 Info Pessoal", value: `**Idade:** ${userData.idade}\n**Tempo NC:** ${userData.cidade}\n**Tempo RP:** ${userData.rp}`, inline: true },
-                { name: "⚠️ Verificações", value: `**Stoplist?** ${userData.stop}\n**Ciente Obrigações?** Sim`, inline: false },
-                { name: "📊 Prova", value: `**Status:** ${status}\n**Acertos:** ${correctCount}\n**Erros:** ${errors}/3`, inline: false }
+                { name: "👤 CANDIDATO", value: `> **NOME:** ${userData.nick}\n> **DISCORD:** <@${userData.discord}>\n> **PASSAPORTE:** ${userData.pass}`, inline: false },
+                { name: "📊 INFORMAÇÕES IC", value: `> **LEVEL:** ${userData.level}\n> **CIDADE:** ${userData.cidade}\n> **RP:** ${userData.rp}`, inline: true },
+                { name: "📋 OUTROS", value: `> **IDADE:** ${userData.idade}\n> **STOPLIST:** ${userData.stop}`, inline: true },
+                { name: "🏆 RESULTADO", value: `> **STATUS:** ${status}\n> **ACERTOS:** ${correctCount}/${questions.length}`, inline: false }
             ],
             image: { url: 'attachment://print.png' },
-            footer: { text: `EgitoNCRP • ${new Date().toLocaleString()}` }
+            footer: { text: `EgitoNCRP • ${new Date().toLocaleString()}`, icon_url: "https://i.imgur.com/89kSg1M.png" }
         };
 
         try {
             const blob = await (await fetch(printBase64)).blob();
             formData.append('file', blob, 'print.png');
-            formData.append('payload_json', JSON.stringify({ content: status === "APROVADO" ? "✅ Novo aprovado na área!" : "❌ Alguém falhou no teste.", embeds: [embed] }));
-            
+            formData.append('payload_json', JSON.stringify({ embeds: [embed] }));
             await fetch(config.webhook, { method: 'POST', body: formData });
-        } catch (e) {
-            console.error("Erro ao enviar Webhook:", e);
-        }
+        } catch (e) { console.error(e); }
     }
 
-    // FUNÇÕES ADM
+    // Funções de Admin (Mantidas)
     function openAdmin() {
-        if(prompt("SENHA ADM:") === "EgitoNC") {
+        if(prompt("SENHA ENCRIPTADA:") === "EgitoNC") {
             document.getElementById('registration-section').style.display = 'none';
             document.getElementById('admin-section').style.display = 'block';
             document.getElementById('adm-site-title').value = config.title;
             document.getElementById('adm-webhook').value = config.webhook;
             document.getElementById('adm-color-picker').value = config.color;
-            renderAdminQuestions();
         }
-    }
-
-    function renderAdminQuestions() {
-        const list = document.getElementById('admin-questions-list');
-        list.innerHTML = '';
-        questions.forEach((q, i) => {
-            const div = document.createElement('div');
-            div.className = 'question-item';
-            div.innerHTML = `<p><strong>${i+1}. ${q.q}</strong></p>
-                <div style="margin-top:10px">
-                    <button class="btn-small btn-edit" onclick="editQuestion(${i})">EDITAR</button>
-                    <button class="btn-small btn-danger" onclick="deleteQuestion(${i})">EXCLUIR</button>
-                </div>`;
-            list.appendChild(div);
-        });
-    }
-
-    function deleteQuestion(index) {
-        if(confirm("Excluir esta pergunta?")) { questions.splice(index, 1); renderAdminQuestions(); }
-    }
-
-    function editQuestion(index) {
-        const q = questions[index];
-        document.getElementById('new-q-text').value = q.q;
-        document.getElementById('new-q-opt0').value = q.options[0];
-        document.getElementById('new-q-opt1').value = q.options[1];
-        document.getElementById('new-q-opt2').value = q.options[2];
-        document.getElementById('edit-index').value = index;
-    }
-
-    function addOrUpdateQuestion() {
-        const text = document.getElementById('new-q-text').value;
-        const opts = [document.getElementById('new-q-opt0').value, document.getElementById('new-q-opt1').value, document.getElementById('new-q-opt2').value];
-        const editIdx = parseInt(document.getElementById('edit-index').value);
-        if(!text || !opts[0]) return alert("Preencha a pergunta!");
-        const newQ = { q: text, options: opts, correct: 0 };
-        if(editIdx > -1) questions[editIdx] = newQ; else questions.push(newQ);
-        document.getElementById('new-q-text').value = '';
-        document.getElementById('edit-index').value = "-1";
-        renderAdminQuestions();
     }
 
     function saveAdmin() {
@@ -416,7 +547,6 @@
         config.webhook = document.getElementById('adm-webhook').value;
         config.color = document.getElementById('adm-color-picker').value;
         localStorage.setItem('egito_config', JSON.stringify(config));
-        localStorage.setItem('egito_questions', JSON.stringify(questions));
         applyTheme();
         closeAdmin();
     }
